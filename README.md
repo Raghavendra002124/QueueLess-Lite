@@ -1,4 +1,3 @@
-
 # QueueLess Lite – Smart Queue Management System
 
 A web-based queue management system designed for clinics and service centres. It helps customers book tokens and track their queue position while administrators manage the daily queue.
@@ -21,6 +20,23 @@ A web-based queue management system designed for clinics and service centres. It
 - Mark patients as completed
 - Cancel waiting tokens
 
+## Project Screenshots
+
+### 1. Home Page
+![QueueLess Lite Home Page](assets/images/01-home.png)
+
+### 2. Customer Dashboard
+![Customer Dashboard](assets/images/02-customer-dashboard.png)
+
+### 3. Admin Dashboard
+![Admin Dashboard](assets/images/03-admin-dashboard.png)
+
+### 4. Token Booking
+![Token Booking](assets/images/04-token-booking.png)
+
+### 5. Token History
+![Token History](assets/images/05-token-history.png)
+
 ## Technologies Used
 
 - PHP
@@ -37,8 +53,8 @@ A web-based queue management system designed for clinics and service centres. It
 3. Start Apache and MySQL.
 4. Open phpMyAdmin.
 5. Create a database named `queueless`.
-6. Import the provided database SQL file.
-7. Configure `config/database.php` with your local database credentials.
+6. Import `queueless_database.sql`.
+7. Copy `config/database.example.php` to `config/database.php` and configure your local database credentials.
 8. Open `http://localhost/queueless/` in your browser.
 
 ## Project Structure
