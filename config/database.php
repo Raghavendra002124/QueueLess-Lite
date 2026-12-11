@@ -5,8 +5,18 @@ $databaseUrl = getenv("DATABASE_URL");
 
 try {
 
-    if ($databaseUrl) {
+    if (getenv("DB_HOST")) {
 
+        // Render / TiDB Cloud settings
+        $host = getenv("DB_HOST");
+        $port = getenv("DB_PORT") ?: 4000;
+        $dbname = getenv("DB_NAME") ?: "queueless";
+        $username = getenv("DB_USER");
+        $password = getenv("DB_PASS");
+
+    } elseif ($databaseUrl) {
+
+        // DATABASE_URL support
         $db = parse_url($databaseUrl);
 
         $host = $db["host"];
@@ -17,7 +27,7 @@ try {
 
     } else {
 
-        // Local XAMPP database settings
+        // Local XAMPP settings
         $host = "localhost";
         $port = 3306;
         $dbname = "queueless";
@@ -26,14 +36,27 @@ try {
 
     }
 
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+    ];
+
+    // Enable SSL when a CA certificate is configured
+    $sslCa = getenv("DB_SSL_CA");
+
+    if ($sslCa && file_exists($sslCa)) {
+
+        $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+
+    }
+
     $conn = new PDO(
         "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
         $username,
-        $password
+        $password,
+        $options
     );
-
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
 
