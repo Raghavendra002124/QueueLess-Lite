@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 
 $databaseUrl = getenv("DATABASE_URL");
 
@@ -56,6 +57,8 @@ try {
         $password,
         $options
     );
+    // Set database session timezone to Indian Standard Time
+    $conn->exec("SET time_zone = '+05:30'");
 
 } catch (PDOException $e) {
 
