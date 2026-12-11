@@ -1,4 +1,3 @@
-
 <?php
 require_once "../includes/admin_auth.php";
 require_once "../config/database.php";
