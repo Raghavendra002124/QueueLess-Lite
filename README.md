@@ -9,6 +9,7 @@ A web-based queue management system designed for clinics and service centres. It
 Note: The free hosting service may take around 50 seconds or more to start after a period of inactivity.
 
 ## Features
+- Responsive design for desktop and mobile devices
 
 ### Customer
 - Customer registration and login
@@ -87,4 +88,4 @@ Raghavendra
 
 ## Project Type
 
-BCA Final Year Project
+BCA Personal Portfolio Project
