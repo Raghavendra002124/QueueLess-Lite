@@ -2,6 +2,12 @@
 
 A web-based queue management system designed for clinics and service centres. It helps customers book tokens and track their queue position while administrators manage the daily queue.
 
+## Live Demo
+
+**Live Website:** https://queueless-lite.onrender.com
+
+Note: The free hosting service may take around 50 seconds or more to start after a period of inactivity.
+
 ## Features
 
 ### Customer
@@ -45,6 +51,8 @@ A web-based queue management system designed for clinics and service centres. It
 - CSS
 - JavaScript
 - XAMPP
+- TiDB Cloud
+- Render
 
 ## Installation
 
