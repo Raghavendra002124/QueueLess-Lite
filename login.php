@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -5,10 +6,10 @@ require_once "config/database.php";
 
 $message = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     if (empty($email) || empty($password)) {
 
@@ -59,67 +60,76 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Patient Login - QueueLess Lite</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-
 </head>
 
 <body>
 
-    <div class="form-container">
+    <main class="auth-page">
 
-        <h1>QueueLess Lite</h1>
+        <div class="auth-card">
 
-        <h2>Patient Login</h2>
+            <h1 class="auth-brand">QueueLess Lite</h1>
 
-        <p>Welcome back! Login to manage your queue token.</p>
+            <h2>Patient Login</h2>
 
-        <?php if ($message !== ""): ?>
-
-            <p class="message">
-                <?php echo htmlspecialchars($message); ?>
+            <p class="auth-subtitle">
+                Welcome back! Login to manage your queue token.
             </p>
 
-        <?php endif; ?>
+            <?php if ($message !== ""): ?>
 
-        <form method="POST">
+                <p class="message">
+                    <?php echo htmlspecialchars($message); ?>
+                </p>
 
-            <label>Email Address</label>
+            <?php endif; ?>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+            <form method="POST" action="">
 
-            <label>Password</label>
+                <label for="email">Email Address</label>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter your password"
-                required
-            >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-            <button type="submit">Login</button>
+                <label for="password">Password</label>
 
-        </form>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
 
-        <p>Don't have an account?</p>
+                <button type="submit" class="auth-submit">
+                    Login
+                </button>
 
-        <a href="register.php" class="btn">Create Account</a>
+            </form>
 
-        <p>
-            <a href="index.php">Back to Home</a>
-        </p>
+            <div class="auth-register">
+                Don't have an account?
+                <a href="register.php">Create Account</a>
+            </div>
 
-    </div>
+            <p class="auth-home">
+                <a href="index.php">← Back to Home</a>
+            </p>
+
+        </div>
+
+    </main>
 
 </body>
 </html>

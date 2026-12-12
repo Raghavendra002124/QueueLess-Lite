@@ -1,3 +1,4 @@
+
 <?php
 require_once "../config/database.php";
 require_once "../includes/auth.php";
@@ -47,98 +48,137 @@ if ($myToken) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>QueueLess - Patient Dashboard</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <title>QueueLess Lite - Patient Dashboard</title>
 
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
-    <div class="container">
 
-    <div class="header">
+<div class="container">
 
-    <h1>Welcome to QueueLess Lite!</h1>
+    <header class="customer-welcome">
 
-    <h2>
-        Hello, <?php echo htmlspecialchars($_SESSION["user_name"]); ?>!
-    </h2>
+        <span class="customer-label">PATIENT PORTAL</span>
 
-    <p>You are successfully logged in.</p>
+        <h1>Welcome to QueueLess Lite!</h1>
 
-    <h3>Patient Dashboard</h3>
+        <h2>
+            Hello, <?php echo htmlspecialchars($_SESSION["user_name"]); ?>!
+        </h2>
 
-</div>
+        <p>Your personal queue dashboard.</p>
 
-    <div class="card">
+    </header>
 
-        <h2>Your Live Queue</h2>
+    <section class="customer-panel">
+
+        <div class="customer-panel-title">
+            <h2>Your Live Queue</h2>
+            <p>View your current token and queue position.</p>
+        </div>
 
         <?php if ($myToken): ?>
 
-            <p>Your Token Number</p>
+            <div class="customer-queue-layout">
 
-            <div class="token">
-                Q<?php echo str_pad(
-                    $myToken["token_number"],
-                    3,
-                    "0",
-                    STR_PAD_LEFT
-                ); ?>
+                <div class="customer-token-box">
+
+                    <p>YOUR TOKEN NUMBER</p>
+
+                    <div class="token">
+                        Q<?php echo str_pad(
+                            $myToken["token_number"],
+                            3,
+                            "0",
+                            STR_PAD_LEFT
+                        ); ?>
+                    </div>
+
+                </div>
+
+                <div class="customer-position-box">
+
+                    <p>PATIENTS AHEAD</p>
+
+                    <div class="number">
+                        <?php echo $patientsAhead; ?>
+                    </div>
+
+                    <p>Queue position: <?php echo $patientsAhead + 1; ?></p>
+
+                </div>
+
             </div>
 
-            <p>
-                Status:
+            <div class="customer-status-line">
+
+                <strong>Current Status:</strong>
+
                 <span class="status status-<?php echo htmlspecialchars($myToken["status"]); ?>">
-                <?php echo htmlspecialchars($myToken["status"]); ?>
+                    <?php echo htmlspecialchars(ucfirst($myToken["status"])); ?>
                 </span>
-            </p>
 
-            <p>Patients ahead of you:</p>
-
-            <div class="number">
-                <?php echo $patientsAhead; ?>
             </div>
-
-            <p class="message">
-                Your queue position:
-                <?php echo $patientsAhead + 1; ?>
-            </p>
 
             <?php if ($myToken["status"] === "called"): ?>
 
-                <h3 style="color:green;">
+                <div class="customer-turn-message">
                     It's your turn! Please proceed.
-                </h3>
+                </div>
 
             <?php else: ?>
 
-                <p>Please wait for your turn.</p>
+                <div class="customer-wait-message">
+                    Please wait for your turn. You can check your queue status here.
+                </div>
 
             <?php endif; ?>
 
         <?php else: ?>
 
-            <p>You don't have an active token today.</p>
+            <div class="customer-empty">
 
-            <a href="book_token.php">Book Your Token</a>
+                <h3>No Active Token</h3>
+
+                <p>You don't have an active token today. Book one to join the queue.</p>
+
+                <a href="book_token.php" class="btn">
+                    Book Your Token
+                </a>
+
+            </div>
 
         <?php endif; ?>
 
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="customer-panel">
 
-        <h3>Quick Actions</h3>
+        <div class="customer-panel-title">
+            <h2>Quick Actions</h2>
+            <p>Manage your tokens and account.</p>
+        </div>
 
-        <a href="book_token.php" class="btn">Book a Token</a>
+        <div class="customer-actions">
 
-        <a href="my_tokens.php" class="btn">My Tokens</a>
+            <a href="book_token.php" class="btn">
+                Book a Token
+            </a>
 
-        <a href="../logout.php" class="btn">Logout</a>
+            <a href="my_tokens.php" class="btn">
+                My Tokens
+            </a>
 
-    </div>
+            <a href="../logout.php" class="btn logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </section>
 
 </div>
+
 </body>
 </html>
-

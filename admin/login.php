@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -8,8 +9,8 @@ $message = "";
 // Process admin login form
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     if (empty($email) || empty($password)) {
 
@@ -30,8 +31,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Verify password
             if ($admin && password_verify($password, $admin["password"])) {
 
+                // Create a fresh session ID
                 session_regenerate_id(true);
 
+                // Store admin information in session
                 $_SESSION["user_id"] = $admin["id"];
                 $_SESSION["user_name"] = $admin["name"];
                 $_SESSION["user_role"] = $admin["role"];
@@ -71,55 +74,65 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body>
 
-    <div class="form-container">
+    <main class="auth-page">
 
-        <h1>QueueLess Lite</h1>
+        <div class="auth-card">
 
-        <h2>Admin Login</h2>
+            <h1 class="auth-brand">QueueLess Lite</h1>
 
-        <p>Login to manage the clinic queue.</p>
+            <h2>Admin Login</h2>
 
-        <?php if ($message !== ""): ?>
-
-            <p class="message">
-                <?php echo htmlspecialchars($message); ?>
+            <p class="auth-subtitle">
+                Login to manage the clinic queue.
             </p>
 
-        <?php endif; ?>
+            <?php if ($message !== ""): ?>
 
-        <form method="POST">
+                <p class="message">
+                    <?php echo htmlspecialchars($message); ?>
+                </p>
 
-            <label>Email Address</label>
+            <?php endif; ?>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter admin email"
-                required
-            >
+            <form method="POST" action="">
 
-            <label>Password</label>
+                <label for="email">Admin Email Address</label>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter admin password"
-                required
-            >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required
+                >
 
-            <button type="submit">Admin Login</button>
+                <label for="password">Password</label>
 
-        </form>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
 
-        <p>
-            <a href="../index.php">Back to Home</a>
-        </p>
+                <button type="submit" class="auth-submit">
+                    Admin Login
+                </button>
 
-        <p>
-            <a href="../login.php">Patient Login</a>
-        </p>
+            </form>
 
-    </div>
+            <div class="auth-register">
+                <a href="../login.php">Patient Login</a>
+            </div>
+
+            <p class="auth-home">
+                <a href="../index.php">← Back to Home</a>
+            </p>
+
+        </div>
+
+    </main>
 
 </body>
 </html>

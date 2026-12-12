@@ -218,159 +218,233 @@ $counts = $countStmt->fetch();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QueueLess - Admin Dashboard</title>
+
+    <title>QueueLess Lite - Admin Dashboard</title>
+
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
+
 <div class="container">
 
-<div class="header">
-    <h1>QueueLess Lite</h1>
-    <h2>Admin Dashboard</h2>
+    <header class="admin-welcome">
 
-    <h3>
-        Welcome, <?php echo htmlspecialchars($_SESSION["user_name"]); ?>!
-    </h3>
-</div>
+        <span class="admin-label">ADMIN CONTROL PANEL</span>
 
-<hr>
+        <h1>QueueLess Lite</h1>
 
+        <h2>Admin Dashboard</h2>
 
-<h2>Today's Queue Summary</h2>
+        <p>
+            Welcome,
+            <?php echo htmlspecialchars($_SESSION["user_name"]); ?>!
+        </p>
 
-<div class="summary-grid">
+    </header>
 
-    <div class="summary-card">
-        <h3>Total Tokens</h3>
-        <p><?php echo $counts["total"]; ?></p>
-    </div>
+    <section>
 
-    <div class="summary-card">
-        <h3>Waiting</h3>
-        <p><?php echo $counts["waiting"] ?? 0; ?></p>
-    </div>
+        <div class="admin-section-heading">
+            <h2>Today's Queue Summary</h2>
+            <p>Overview of today's patient activity.</p>
+        </div>
 
-    <div class="summary-card">
-        <h3>Called</h3>
-        <p><?php echo $counts["called"] ?? 0; ?></p>
-    </div>
+        <div class="summary-grid admin-summary">
 
-    <div class="summary-card">
-        <h3>Completed</h3>
-        <p><?php echo $counts["completed"] ?? 0; ?></p>
-    </div>
+            <div class="summary-card">
+                <h3>Total Tokens</h3>
+                <p><?php echo $counts["total"]; ?></p>
+            </div>
 
-    <div class="summary-card">
-        <h3>Cancelled</h3>
-        <p><?php echo $counts["cancelled"] ?? 0; ?></p>
-    </div>
+            <div class="summary-card">
+                <h3>Waiting</h3>
+                <p><?php echo $counts["waiting"] ?? 0; ?></p>
+            </div>
 
-</div>
+            <div class="summary-card">
+                <h3>Called</h3>
+                <p><?php echo $counts["called"] ?? 0; ?></p>
+            </div>
 
-<hr>
-<div class="queue-section">
-<h2>Today's Patient Queue</h2>
-<?php if ($action_message !== ""): ?>
-    <p class="message">
-    <?php echo htmlspecialchars($action_message); ?>
-</p>
-<?php endif; ?>
+            <div class="summary-card">
+                <h3>Completed</h3>
+                <p><?php echo $counts["completed"] ?? 0; ?></p>
+            </div>
 
-<form method="POST">
-    <input
-        type="hidden"
-        name="csrf_token"
-        value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
-    >
+            <div class="summary-card">
+                <h3>Cancelled</h3>
+                <p><?php echo $counts["cancelled"] ?? 0; ?></p>
+            </div>
 
-    <button type="submit" name="call_next">
-        Call Next Patient
-    </button>
-</form>
+        </div>
 
-<br>
+    </section>
 
-<div class="table-wrapper">
+    <section class="admin-queue">
 
-<table>
+        <div class="admin-queue-heading">
 
-<tr>
-    <th>Token</th>
-    <th>Patient Name</th>
-    <th>Booking Time</th>
-    <th>Status</th>
-    <th>Action</th>
-</tr>
+            <div>
+                <h2>Today's Patient Queue</h2>
+                <p>Manage and monitor patient tokens.</p>
+            </div>
 
-<?php if (count($tokens) > 0): ?>
+        </div>
 
-    <?php foreach ($tokens as $token): ?>
+        <?php if ($action_message !== ""): ?>
 
-    <tr>
-        <td>
-            Q<?php echo str_pad($token["token_number"], 3, "0", STR_PAD_LEFT); ?>
-        </td>
+            <p class="message admin-message">
+                <?php echo htmlspecialchars($action_message); ?>
+            </p>
 
-        <td>
-            <?php echo htmlspecialchars($token["patient_name"]); ?>
-        </td>
+        <?php endif; ?>
 
-        <td>
-            <?php echo date("h:i A", strtotime($token["created_at"])); ?>
-        </td>
+        <form method="POST" class="admin-call-form">
 
-        <td>
-            <span class="status status-<?php echo htmlspecialchars($token["status"]); ?>">
-    <?php echo ucfirst($token["status"]); ?>
-</span>
-    </td>
-<td>
-    <?php if ($token["status"] === "called"): ?>
-        <form method="POST">
-            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>">
-            <button type="submit" name="complete_token" value="<?php echo (int) $token["id"]; ?>">
-                Mark Completed
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
+            >
+
+            <button
+                type="submit"
+                name="call_next"
+                class="admin-call-button"
+            >
+                Call Next Patient
             </button>
+
         </form>
 
-    <?php elseif ($token["status"] === "waiting"): ?>
-        <form method="POST" onsubmit="return confirm('Are you sure you want to cancel this token?');">
-            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>">
-            <button type="submit" name="cancel_token" value="<?php echo (int) $token["id"]; ?>">
-                Cancel Token
-            </button>
-        </form>
+        <div class="table-wrapper">
 
-    <?php else: ?>
-        -
-    <?php endif; ?>
-</td>
+            <table>
 
-    </tr>
+                <tr>
+                    <th>Token</th>
+                    <th>Patient Name</th>
+                    <th>Booking Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
 
-    <?php endforeach; ?>
+                <?php if (count($tokens) > 0): ?>
 
-<?php else: ?>
+                    <?php foreach ($tokens as $token): ?>
 
-    <tr>
-        <td colspan="5">No tokens booked today.</td>
-    </tr>
+                    <tr>
 
-<?php endif; ?>
+                        <td>
+                            Q<?php echo str_pad(
+                                $token["token_number"],
+                                3,
+                                "0",
+                                STR_PAD_LEFT
+                            ); ?>
+                        </td>
 
-</table>
-</div>
+                        <td>
+                            <?php echo htmlspecialchars($token["patient_name"]); ?>
+                        </td>
 
-<br>
+                        <td>
+                            <?php echo date(
+                                "h:i A",
+                                strtotime($token["created_at"])
+                            ); ?>
+                        </td>
 
-<a href="dashboard.php">Refresh Queue</a>
-<br><br>
-<a href="../logout.php">Logout</a>
+                        <td>
+                            <span class="status status-<?php echo htmlspecialchars($token["status"]); ?>">
+                                <?php echo ucfirst($token["status"]); ?>
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <?php if ($token["status"] === "called"): ?>
+
+                                <form method="POST" class="admin-action-form">
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        name="complete_token"
+                                        value="<?php echo (int) $token["id"]; ?>"
+                                        class="admin-complete-button"
+                                    >
+                                        Mark Completed
+                                    </button>
+
+                                </form>
+
+                            <?php elseif ($token["status"] === "waiting"): ?>
+
+                                <form
+                                    method="POST"
+                                    class="admin-action-form"
+                                    onsubmit="return confirm('Are you sure you want to cancel this token?');"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        name="cancel_token"
+                                        value="<?php echo (int) $token["id"]; ?>"
+                                        class="admin-cancel-button"
+                                    >
+                                        Cancel Token
+                                    </button>
+
+                                </form>
+
+                            <?php else: ?>
+
+                                -
+
+                            <?php endif; ?>
+
+                        </td>
+
+                    </tr>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="5">No tokens booked today.</td>
+                    </tr>
+
+                <?php endif; ?>
+
+            </table>
+
+        </div>
+
+        <div class="admin-links">
+
+            <a href="dashboard.php">Refresh Queue</a>
+
+            <a href="../logout.php">Logout</a>
+
+        </div>
+
+    </section>
 
 </div>
 
 </body>
 </html>
-
-

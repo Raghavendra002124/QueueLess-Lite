@@ -1,3 +1,4 @@
+
 <?php
 require_once "config/database.php";
 ?>
@@ -5,150 +6,141 @@ require_once "config/database.php";
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>QueueLess Lite - Smart Queue Management</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-
-    <style>
-        .hero {
-            background: #ffffff;
-            padding: 60px 30px;
-            text-align: center;
-            border-radius: 15px;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-            margin-top: 40px;
-        }
-
-        .hero h1 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: #64748b;
-            margin-bottom: 25px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .feature-card {
-            background: #ffffff;
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .feature-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .feature-card p {
-            color: #64748b;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            color: #64748b;
-        }
-    </style>
-
 </head>
 
-<body>
+<body class="home-page">
 
 <div class="container">
 
-    <div class="header">
+    <header class="home-header">
+        <div class="home-brand">
+            <h1>QueueLess Lite</h1>
+            <p>Smart Queue Management System</p>
+        </div>
 
-        <h1>QueueLess Lite</h1>
+        <span class="home-tag">SMARTER QUEUES. BETTER CARE.</span>
+    </header>
 
-        <p>Smart Queue Management System</p>
+    <section class="home-hero">
 
-    </div>
+        <div class="hero-content">
 
-    <div class="hero">
+            <span class="hero-label">WELCOME TO QUEUELESS LITE</span>
 
-        <h1>Welcome to QueueLess Lite</h1>
+            <h2>Less Waiting.<br>More Living.</h2>
 
+            <p>
+                Book your queue token online, track your position
+                and manage your waiting time with a simpler,
+                smarter queue experience.
+            </p>
+
+            <div class="home-buttons">
+
+                <a href="login.php" class="btn primary-light">
+                    Patient Login
+                </a>
+
+                <a href="register.php" class="btn outline-light">
+                    Register Now
+                </a>
+
+                <a href="admin/login.php" class="btn outline-light">
+                    Admin Login
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="queue-preview">
+
+            <div class="preview-heading">
+                <h3>Queue Preview</h3>
+                <span class="preview-live">● Example</span>
+            </div>
+
+            <div class="preview-token">
+                <span>Q014</span>
+                <span class="preview-status">Completed</span>
+            </div>
+
+            <div class="preview-token">
+                <span>Q015</span>
+                <span class="preview-status">Now Serving</span>
+            </div>
+
+            <div class="preview-token">
+                <span>Q016</span>
+                <span class="preview-status">Waiting</span>
+            </div>
+
+            <div class="preview-note">
+                A simple way to stay informed about your queue.
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="home-features-section">
+
+        <div class="home-section-title">
+            <h2>Designed to Make Waiting Easier</h2>
+            <p>Simple tools for a smoother queue experience.</p>
+        </div>
+
+        <div class="home-features">
+
+            <div class="home-feature">
+                <div class="feature-icon">01</div>
+
+                <h3>Easy Token Booking</h3>
+
+                <p>
+                    Book your queue token online without standing
+                    in long waiting lines.
+                </p>
+            </div>
+
+            <div class="home-feature">
+                <div class="feature-icon">02</div>
+
+                <h3>Queue Status Tracking</h3>
+
+                <p>
+                    Check your token status and see how many
+                    patients are ahead of you.
+                </p>
+            </div>
+
+            <div class="home-feature">
+                <div class="feature-icon">03</div>
+
+                <h3>Save Your Time</h3>
+
+                <p>
+                    Manage your waiting time more efficiently
+                    with our smart queue system.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="home-footer">
         <p>
-            Book your queue token online, track your position,
-            and save your valuable waiting time.
+            QueueLess Lite &copy; <?php echo date("Y"); ?>
+            | Smart Queue Management System
         </p>
-
-        <div class="hero-buttons">
-
-            <a href="login.php" class="btn">Patient Login</a>
-
-            <a href="register.php" class="btn">Register Now</a>
-
-            <a href="admin/login.php" class="btn">Admin Login</a>
-
-        </div>
-
-    </div>
-
-    <div class="features">
-
-        <div class="feature-card">
-
-            <h3>Easy Token Booking</h3>
-
-            <p>
-                Book your queue token online without standing
-                in long waiting lines.
-            </p>
-
-        </div>
-
-        <div class="feature-card">
-
-            <h3>Live Queue Status</h3>
-
-            <p>
-                Check your token status and know how many
-                patients are ahead of you.
-            </p>
-
-        </div>
-
-        <div class="feature-card">
-
-            <h3>Save Your Time</h3>
-
-            <p>
-                Manage your waiting time more efficiently
-                with our smart queue system.
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="footer">
-
-        <p>QueueLess Lite &copy; <?php echo date("Y"); ?> | Smart Queue Management System</p>
-
-    </div>
+    </footer>
 
 </div>
 

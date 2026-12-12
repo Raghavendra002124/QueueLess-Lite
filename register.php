@@ -1,46 +1,64 @@
+
 <?php
 require_once "config/database.php";
 
 $message = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $name = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
-    $confirm_password = $_POST["confirm_password"];
+    $name = trim($_POST["name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $confirm_password = $_POST["confirm_password"] ?? "";
 
     // Check empty fields
-    if (empty($name) || empty($email) || empty($password) || empty($confirm_password)) {
+    if (
+        empty($name) ||
+        empty($email) ||
+        empty($password) ||
+        empty($confirm_password)
+    ) {
+
         $message = "Please fill in all fields.";
+
     }
 
     // Validate email
     elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
         $message = "Please enter a valid email address.";
+
     }
 
     // Check password length
     elseif (strlen($password) < 6) {
+
         $message = "Password must contain at least 6 characters.";
+
     }
 
     // Check password confirmation
     elseif ($password !== $confirm_password) {
+
         $message = "Passwords do not match.";
+
     }
 
     else {
+
         try {
 
             // Check whether email already exists
             $check = $conn->prepare(
                 "SELECT id FROM users WHERE email = ?"
             );
+
             $check->execute([$email]);
 
-            if ($check->rowCount() > 0) {
+            if ($check->fetch()) {
+
                 $message = "Email already registered.";
+
             } else {
 
                 // Securely hash the password
@@ -54,6 +72,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         VALUES (?, ?, ?, 'customer')";
 
                 $stmt = $conn->prepare($sql);
+
                 $stmt->execute([
                     $name,
                     $email,
@@ -61,11 +80,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 ]);
 
                 $message = "Registration successful! You can now login.";
+
             }
 
         } catch (PDOException $e) {
+
             error_log($e->getMessage());
             $message = "Something went wrong. Please try again.";
+
         }
     }
 }
@@ -73,6 +95,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -86,74 +109,87 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body>
 
-    <div class="form-container">
+    <main class="auth-page">
 
-        <h1>QueueLess Lite</h1>
+        <div class="auth-card">
 
-        <h2>Patient Registration</h2>
+            <h1 class="auth-brand">QueueLess Lite</h1>
 
-        <p>Create your account to book queue tokens easily.</p>
+            <h2>Patient Registration</h2>
 
-        <?php if ($message !== ""): ?>
-
-            <p class="message">
-                <?php echo htmlspecialchars($message); ?>
+            <p class="auth-subtitle">
+                Create your account to book queue tokens easily.
             </p>
 
-        <?php endif; ?>
+            <?php if ($message !== ""): ?>
 
-        <form method="POST">
+                <p class="message">
+                    <?php echo htmlspecialchars($message); ?>
+                </p>
 
-            <label>Full Name</label>
+            <?php endif; ?>
 
-            <input
-                type="text"
-                name="name"
-                placeholder="Enter your full name"
-                required
-            >
+            <form method="POST" action="">
 
-            <label>Email Address</label>
+                <label for="name">Full Name</label>
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
 
-            <label>Password</label>
+                <label for="email">Email Address</label>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Minimum 6 characters"
-                minlength="6"
-                required
-            >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-            <label>Confirm Password</label>
+                <label for="password">Password</label>
 
-            <input
-                type="password"
-                name="confirm_password"
-                placeholder="Re-enter your password"
-                required
-            >
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    required
+                >
 
-            <button type="submit">Create Account</button>
+                <label for="confirm_password">Confirm Password</label>
 
-        </form>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Re-enter your password"
+                    required
+                >
 
-        <p>Already registered?</p>
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
 
-        <a href="login.php" class="btn">Login Here</a>
+            </form>
 
-        <p>
-            <a href="index.php">Back to Home</a>
-        </p>
+            <div class="auth-register">
+                Already registered?
+                <a href="login.php">Login Here</a>
+            </div>
 
-    </div>
+            <p class="auth-home">
+                <a href="index.php">← Back to Home</a>
+            </p>
+
+        </div>
+
+    </main>
 
 </body>
 </html>
